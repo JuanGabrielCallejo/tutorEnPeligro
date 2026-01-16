@@ -23,7 +23,7 @@ import Character from './Character';
 import Obstacle from './Obstacle';
 import Background from './Background';
 
-type GameState = 'menu' | 'playing' | 'gameOver';
+type GameState = 'menu' | 'playing' | 'paused' | 'gameOver';
 type CharacterState = 'idle' | 'running' | 'jumping' | 'crouching';
 
 interface ObstacleType {
@@ -97,6 +97,17 @@ const StickmanGame = () => {
       if ((gameState === 'gameOver' || gameState === 'menu') && e.key === 'Enter') {
         startGame();
         return;
+      }
+      
+      if (e.key === 'Enter') {
+        if (gameState === 'playing') {
+          setGameState('paused');
+          return;
+        }
+        if (gameState === 'paused') {
+          setGameState('playing');
+          return;
+        }
       }
       
       if (gameState !== 'playing') return;
@@ -222,7 +233,7 @@ const StickmanGame = () => {
     setObstacles(updatedObstacles);
   
     gameLoopRef.current = requestAnimationFrame(gameLoop);
-  }, [characterPos, characterVel, gameState, isOnGround, worldOffset, obstacles, createObstacle]);
+  }, [characterPos, characterVel, gameState, isOnGround, worldOffset, obstacles, createObstacle, characterState]);
   
   useEffect(() => {
     if (gameState === 'playing') {
@@ -245,6 +256,14 @@ const StickmanGame = () => {
           <h2 className="text-4xl font-bold text-white mb-4 animate-float">Pulsa Enter para Empezar</h2>
           <Button onClick={startGame} variant="default" className="pixel-art text-xl px-8 py-4 bg-primary text-primary-foreground">
             Empezar Partida
+          </Button>
+        </div>
+      )}
+      {gameState === 'paused' && (
+        <div className="absolute inset-0 bg-black/50 z-10 flex flex-col items-center justify-center">
+          <h2 className="text-4xl font-bold text-white mb-4">Pausado</h2>
+          <Button onClick={() => setGameState('playing')} variant="default" className="pixel-art text-xl px-8 py-4 bg-primary text-primary-foreground">
+            REANUDAR
           </Button>
         </div>
       )}
