@@ -56,11 +56,18 @@ const StickmanGame = () => {
   const animationIntervalRef = useRef<NodeJS.Timeout>();
 
   const createObstacle = useCallback((x: number): ObstacleType => {
-    const type = 'jump';
-    const size = CHARACTER_HEIGHT / 2;
-    const width = size;
-    const height = size;
-    const y = GROUND_Y - height;
+    const type = Math.random() > 0.5 ? 'jump' : 'duck';
+    const width = 120;
+    let height: number;
+    let y: number;
+
+    if (type === 'jump') {
+      height = 50;
+      y = GROUND_Y - height;
+    } else { // duck
+      height = 60;
+      y = GROUND_Y - CHARACTER_HEIGHT - 20; // Positioned for crouching
+    }
     
     return { id: Date.now() + Math.random(), x, y, width, height, type, passed: false };
   }, []);
