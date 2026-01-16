@@ -282,7 +282,7 @@ const StickmanGame = () => {
       gameLoopRef.current = requestAnimationFrame(gameLoop);
       animationIntervalRef.current = setInterval(() => {
         setAnimationToggle(prev => !prev);
-      }, 500);
+      }, 150);
     }
     return () => {
       if (gameLoopRef.current) {

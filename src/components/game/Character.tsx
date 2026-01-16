@@ -24,10 +24,8 @@ const Character = ({ position, state, direction, animationToggle }: CharacterPro
   let characterImageSrc = idleImage;
   if (isCrouching) {
     characterImageSrc = crouchImage;
-  } else if (state === 'running') {
+  } else if (state === 'running' || state === 'jumping') {
     characterImageSrc = animationToggle ? actionImage : idleImage;
-  } else if (state === 'jumping') {
-    characterImageSrc = actionImage;
   }
 
   return (
