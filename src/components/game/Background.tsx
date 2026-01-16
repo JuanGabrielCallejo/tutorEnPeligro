@@ -42,11 +42,57 @@ const Chalkboard = React.memo(({ index }: { index: number }) => (
     </div>
 ));
 
+const TrashCan = React.memo(({ index }: { index: number }) => (
+    <div
+        className="absolute"
+        style={{
+        left: index * 280,
+        bottom: GAME_HEIGHT - GROUND_Y,
+        width: '40px',
+        height: '60px',
+        backgroundColor: '#808080',
+        border: '2px solid hsl(var(--foreground))',
+        }}
+    >
+         <div className="w-full h-2 bg-black/20"></div>
+    </div>
+));
+
+const Bookshelf = React.memo(({ index }: { index: number }) => (
+    <div
+        className="absolute"
+        style={{
+            left: index * 450,
+            bottom: GAME_HEIGHT - GROUND_Y,
+            width: '80px',
+            height: '150px',
+            backgroundColor: '#A0522D',
+            border: '2px solid hsl(var(--foreground))',
+        }}
+    >
+        <div className="w-full h-1 bg-black/40 absolute top-[30px]"></div>
+        <div className="w-full h-1 bg-black/40 absolute top-[60px]"></div>
+        <div className="w-full h-1 bg-black/40 absolute top-[90px]"></div>
+        <div className="w-full h-1 bg-black/40 absolute top-[120px]"></div>
+        {/* Books */}
+        <div style={{position: 'absolute', left: 10, bottom: 93, width: 10, height: 25, backgroundColor: 'red' }}></div>
+        <div style={{position: 'absolute', left: 22, bottom: 93, width: 10, height: 25, backgroundColor: 'blue' }}></div>
+        <div style={{position: 'absolute', left: 34, bottom: 93, width: 10, height: 25, backgroundColor: 'green' }}></div>
+
+        <div style={{position: 'absolute', left: 10, bottom: 63, width: 10, height: 25, backgroundColor: 'yellow' }}></div>
+        <div style={{position: 'absolute', left: 22, bottom: 63, width: 10, height: 25, backgroundColor: 'purple' }}></div>
+
+        <div style={{position: 'absolute', left: 10, bottom: 33, width: 10, height: 25, backgroundColor: 'orange' }}></div>
+    </div>
+));
+
 
 const Background = ({ offset }: BackgroundProps) => {
   const bgWidth = GAME_WIDTH * 3;
   const numLockers = 40;
   const numChalkboards = 15;
+  const numTrashCans = 10;
+  const numBookshelves = 6;
 
   return (
     <div
@@ -63,6 +109,12 @@ const Background = ({ offset }: BackgroundProps) => {
         {Array.from({ length: numLockers }).map((_, i) => (
             <Locker key={`locker-${i}`} index={i} />
         ))}
+        {Array.from({ length: numTrashCans }).map((_, i) => (
+            <TrashCan key={`trashcan-${i}`} index={i} />
+        ))}
+        {Array.from({ length: numBookshelves }).map((_, i) => (
+            <Bookshelf key={`bookshelf-${i}`} index={i} />
+        ))}
       </div>
       <div className='w-full h-full absolute' style={{ left: bgWidth }}>
         {Array.from({ length: numChalkboards }).map((_, i) => (
@@ -70,6 +122,12 @@ const Background = ({ offset }: BackgroundProps) => {
         ))}
         {Array.from({ length: numLockers }).map((_, i) => (
             <Locker key={`locker-2-${i}`} index={i} />
+        ))}
+        {Array.from({ length: numTrashCans }).map((_, i) => (
+            <TrashCan key={`trashcan-2-${i}`} index={i} />
+        ))}
+        {Array.from({ length: numBookshelves }).map((_, i) => (
+            <Bookshelf key={`bookshelf-2-${i}`} index={i} />
         ))}
       </div>
     </div>

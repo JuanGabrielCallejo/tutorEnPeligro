@@ -69,7 +69,6 @@ const Character = ({ position, state }: CharacterProps) => {
           width: '10px',
           height: '10px',
           backgroundColor: '#8B4513',
-          borderRadius: '50%',
           transformOrigin: '5px -20px',
         }}></div>
         <div className={cn(state === 'running' && 'animate-walk-cycle')} style={{
@@ -78,7 +77,6 @@ const Character = ({ position, state }: CharacterProps) => {
           width: '10px',
           height: '10px',
           backgroundColor: '#8B4513',
-          borderRadius: '50%',
           transformOrigin: '5px -20px',
           animationDelay: '-0.3s'
         }}></div>
