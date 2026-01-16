@@ -82,7 +82,7 @@ const StickmanGame = () => {
       y = GROUND_Y - height;
     } else { // duck
       height = 60;
-      y = GROUND_Y - CHARACTER_HEIGHT - 20; // Positioned for crouching
+      y = GROUND_Y - CHARACTER_HEIGHT - 10; // Positioned for crouching
     }
     
     return { id: Date.now() + Math.random(), x, y, width, height, type, passed: false, text };
@@ -356,5 +356,3 @@ const StickmanGame = () => {
 };
 
 export default StickmanGame;
-
-    
