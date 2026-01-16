@@ -44,40 +44,45 @@ const Character = ({ position, state }: CharacterProps) => {
         transform: 'translateX(-50%)', backgroundColor: '#2E8B57', borderRadius: '2px'
       }}></div>
 
-      {/* Limbs */}
+      {/* Arms */}
       <div className={cn("arm front character-part")} style={{
         width: '8px', height: isCrouching ? '10px': '26px', top: '24px', left: isCrouching ? '2px' : '6px', transformOrigin: 'top center',
-        backgroundColor: '#f1c27d', zIndex: -1
+        backgroundColor: '#f1c27d'
       }}></div>
       <div className={cn("arm back character-part")} style={{
         width: '8px', height: isCrouching ? '10px': '26px', top: '24px', right: isCrouching ? '2px' : '6px', transformOrigin: 'top center',
-        backgroundColor: '#f1c27d', zIndex: -1
+        backgroundColor: '#f1c27d'
       }}></div>
       
-      {/* Feet */}
+      {/* Legs and Feet */}
       <div className="character-part" style={{
         position: 'absolute',
-        bottom: isCrouching ? '4px' : '10px',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        width: isCrouching ? '22px' : '24px',
-        height: '10px',
-        zIndex: -1
+        bottom: 0,
+        left: 'calc(50% - 12px)',
+        width: '10px',
+        height: isCrouching ? '10px' : '26px',
+        zIndex: -1,
       }}>
         <div className={cn(state === 'running' && 'animate-walk-cycle')} style={{
-          position: 'absolute',
-          width: '10px',
-          height: '10px',
+          width: '100%',
+          height: '100%',
           backgroundColor: '#8B4513',
-          transformOrigin: '5px -20px',
+          transformOrigin: '5px 0px',
         }}></div>
-        <div className={cn(state === 'running' && 'animate-walk-cycle')} style={{
-          position: 'absolute',
-          right: 0,
-          width: '10px',
-          height: '10px',
+      </div>
+        <div className="character-part" style={{
+        position: 'absolute',
+        bottom: 0,
+        left: 'calc(50% + 2px)',
+        width: '10px',
+        height: isCrouching ? '10px' : '26px',
+        zIndex: -1,
+      }}>
+          <div className={cn(state === 'running' && 'animate-walk-cycle')} style={{
+          width: '100%',
+          height: '100%',
           backgroundColor: '#8B4513',
-          transformOrigin: '5px -20px',
+          transformOrigin: '5px 0px',
           animationDelay: '-0.3s'
         }}></div>
       </div>
