@@ -102,8 +102,8 @@ const Bookshelf = React.memo(({ index }: { index: number }) => (
         <Image 
             src="/estanteria.png" 
             alt="Estantería" 
-            width={73} 
-            height={136} 
+            width={146} 
+            height={272} 
             unoptimized
             style={{ imageRendering: 'pixelated' }}
         />
