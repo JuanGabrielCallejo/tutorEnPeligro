@@ -25,7 +25,7 @@ const Obstacle = ({ obstacle, offset }: ObstacleProps) => {
 
   return (
     <div
-      className="pixel-art absolute bg-destructive text-destructive-foreground flex items-center justify-center p-2 text-center font-code"
+      className="pixel-art absolute bg-primary text-primary-foreground flex items-center justify-center p-2 text-center font-code"
       style={{
         left: x - offset,
         top: y,

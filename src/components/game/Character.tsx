@@ -18,10 +18,13 @@ const Character = ({ position, state, direction, animationToggle }: CharacterPro
   const width = CHARACTER_WIDTH;
 
   const idleImage = '/character.png';
-  const actionImage = '/character_action.png'; 
+  const actionImage = '/character_action.png';
+  const crouchImage = '/character_crouch.png';
 
   let characterImageSrc = idleImage;
-  if (state === 'running' || state === 'jumping') {
+  if (isCrouching) {
+    characterImageSrc = crouchImage;
+  } else if (state === 'running' || state === 'jumping') {
     characterImageSrc = animationToggle ? actionImage : idleImage;
   }
 
@@ -41,7 +44,7 @@ const Character = ({ position, state, direction, animationToggle }: CharacterPro
         src={characterImageSrc}
         alt="Character"
         width={width}
-        height={CHARACTER_HEIGHT}
+        height={isCrouching ? CHARACTER_CROUCH_HEIGHT : CHARACTER_HEIGHT}
         style={{
           objectFit: 'contain',
           position: 'absolute',
@@ -52,10 +55,12 @@ const Character = ({ position, state, direction, animationToggle }: CharacterPro
         unoptimized
         onError={(e) => {
           const target = e.target as HTMLImageElement;
-          const isAction = state === 'running' || state === 'jumping';
-          const placeholder = isAction
-            ? `https://placehold.co/${width}x${CHARACTER_HEIGHT}/facc15/FFFFFF?text=A`
-            : `https://placehold.co/${width}x${CHARACTER_HEIGHT}/34d399/FFFFFF?text=P`;
+          let placeholder = `https://placehold.co/${width}x${CHARACTER_HEIGHT}/34d399/FFFFFF?text=P`; // Default idle
+          if (state === 'crouching') {
+            placeholder = `https://placehold.co/${width}x${CHARACTER_CROUCH_HEIGHT}/f87171/FFFFFF?text=C`;
+          } else if (state === 'running' || state === 'jumping') {
+            placeholder = `https://placehold.co/${width}x${CHARACTER_HEIGHT}/facc15/FFFFFF?text=A`;
+          }
           
           if (target.src !== placeholder) {
             target.srcset = placeholder;
