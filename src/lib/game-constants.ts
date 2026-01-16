@@ -16,9 +16,5 @@ export const HITBOX_X_INSET = 24; // reduces width from each side
 export const HITBOX_Y_INSET_TOP = 26; // reduces height from the top
 export const HITBOX_Y_INSET_CROUCH_TOP = 16; // reduces height from top when crouching
 
-export const OBSTACLE_WIDTH_MIN = 60;
-export const OBSTACLE_WIDTH_MAX = 120;
 export const OBSTACLE_SPAWN_DISTANCE_MIN = 400;
 export const OBSTACLE_SPAWN_DISTANCE_MAX = 700;
-export const OBSTACLE_MIN_HEIGHT = 40;
-export const OBSTACLE_MAX_HEIGHT = 120;

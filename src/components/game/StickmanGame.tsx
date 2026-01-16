@@ -13,10 +13,6 @@ import {
   CHARACTER_CROUCH_HEIGHT,
   OBSTACLE_SPAWN_DISTANCE_MAX,
   OBSTACLE_SPAWN_DISTANCE_MIN,
-  OBSTACLE_WIDTH_MIN,
-  OBSTACLE_WIDTH_MAX,
-  OBSTACLE_MIN_HEIGHT,
-  OBSTACLE_MAX_HEIGHT,
   HITBOX_X_INSET,
   HITBOX_Y_INSET_TOP,
   HITBOX_Y_INSET_CROUCH_TOP
@@ -57,15 +53,14 @@ const StickmanGame = () => {
   const keys = useRef<{ [key: string]: boolean }>({});
   const gameLoopRef = useRef<number>();
   const lastObstacleX = useRef(0);
-  const frameCount = useRef(0);
+  const animationIntervalRef = useRef<NodeJS.Timeout>();
 
   const createObstacle = useCallback((x: number): ObstacleType => {
-    const type = Math.random() > 0.5 ? 'duck' : 'jump';
-    const width = OBSTACLE_WIDTH_MIN + Math.random() * (OBSTACLE_WIDTH_MAX - OBSTACLE_WIDTH_MIN);
-    const height = OBSTACLE_MIN_HEIGHT + Math.random() * (OBSTACLE_MAX_HEIGHT - OBSTACLE_MIN_HEIGHT);
-    const y = type === 'jump'
-      ? GROUND_Y - height
-      : GROUND_Y - CHARACTER_HEIGHT - 30 - height;
+    const type = 'jump';
+    const size = CHARACTER_HEIGHT / 2;
+    const width = size;
+    const height = size;
+    const y = GROUND_Y - height;
     
     return { id: Date.now() + Math.random(), x, y, width, height, type, passed: false };
   }, []);
@@ -140,23 +135,20 @@ const StickmanGame = () => {
   const gameLoop = useCallback(() => {
     if (gameState !== 'playing') return;
   
-    frameCount.current += 1;
-    if (frameCount.current > 30) { // Approx 0.5 seconds at 60fps
-      setAnimationToggle(prev => !prev);
-      frameCount.current = 0;
-    }
-
     // Character logic
     let newVel = { ...characterVel };
     let newPos = { ...characterPos };
   
     // Horizontal movement
+    let moving = false;
     if (keys.current['ArrowRight']) {
       newVel.x = PLAYER_SPEED;
       setDirection('right');
+      moving = true;
     } else if (keys.current['ArrowLeft']) {
       newVel.x = -PLAYER_SPEED;
       setDirection('left');
+      moving = true;
     } else {
       newVel.x = 0;
     }
@@ -185,7 +177,7 @@ const StickmanGame = () => {
       setCharacterState('jumping');
     } else if (keys.current['ArrowDown']) {
       setCharacterState('crouching');
-    } else if (keys.current['ArrowRight'] || keys.current['ArrowLeft']) {
+    } else if (moving) {
       setCharacterState('running');
     } else {
       setCharacterState('idle');
@@ -265,10 +257,16 @@ const StickmanGame = () => {
   useEffect(() => {
     if (gameState === 'playing') {
       gameLoopRef.current = requestAnimationFrame(gameLoop);
+      animationIntervalRef.current = setInterval(() => {
+        setAnimationToggle(prev => !prev);
+      }, 500);
     }
     return () => {
       if (gameLoopRef.current) {
         cancelAnimationFrame(gameLoopRef.current);
+      }
+      if (animationIntervalRef.current) {
+        clearInterval(animationIntervalRef.current);
       }
     };
   }, [gameState, gameLoop]);
