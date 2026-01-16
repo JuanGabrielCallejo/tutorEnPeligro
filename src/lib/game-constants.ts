@@ -11,6 +11,11 @@ export const CHARACTER_WIDTH = 176;
 export const CHARACTER_HEIGHT = 272;
 export const CHARACTER_CROUCH_HEIGHT = 152;
 
+// Hitbox adjustments
+export const HITBOX_X_INSET = 48; // reduces width from each side
+export const HITBOX_Y_INSET_TOP = 52; // reduces height from the top
+export const HITBOX_Y_INSET_CROUCH_TOP = 32; // reduces height from top when crouching
+
 export const OBSTACLE_WIDTH_MIN = 60;
 export const OBSTACLE_WIDTH_MAX = 120;
 export const OBSTACLE_SPAWN_DISTANCE_MIN = 400;

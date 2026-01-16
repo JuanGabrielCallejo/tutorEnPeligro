@@ -16,7 +16,10 @@ import {
   OBSTACLE_WIDTH_MIN,
   OBSTACLE_WIDTH_MAX,
   OBSTACLE_MIN_HEIGHT,
-  OBSTACLE_MAX_HEIGHT
+  OBSTACLE_MAX_HEIGHT,
+  HITBOX_X_INSET,
+  HITBOX_Y_INSET_TOP,
+  HITBOX_Y_INSET_CROUCH_TOP
 } from '@/lib/game-constants';
 import { Button } from '@/components/ui/button';
 import Character from './Character';
@@ -184,14 +187,26 @@ const StickmanGame = () => {
     // Obstacle logic
     let collisionDetected = false;
     const charCrouching = characterState === 'crouching';
-    const charHeight = charCrouching ? CHARACTER_CROUCH_HEIGHT : CHARACTER_HEIGHT;
-    const charY = newPos.y;
+    
+    const hitboxX = newPos.x + HITBOX_X_INSET;
+    const hitboxWidth = CHARACTER_WIDTH - (2 * HITBOX_X_INSET);
+    
+    let hitboxY;
+    let hitboxHeight;
+
+    if (charCrouching) {
+      hitboxY = newPos.y + HITBOX_Y_INSET_CROUCH_TOP;
+      hitboxHeight = CHARACTER_CROUCH_HEIGHT - HITBOX_Y_INSET_CROUCH_TOP;
+    } else {
+      hitboxY = newPos.y + HITBOX_Y_INSET_TOP;
+      hitboxHeight = CHARACTER_HEIGHT - HITBOX_Y_INSET_TOP;
+    }
   
     const characterRect = {
-      x: newPos.x,
-      y: charY,
-      width: CHARACTER_WIDTH,
-      height: charHeight
+      x: hitboxX,
+      y: hitboxY,
+      width: hitboxWidth,
+      height: hitboxHeight
     };
   
     const updatedObstacles = obstacles.map(obs => {
