@@ -45,8 +45,8 @@ const Obstacle = ({ obstacle, offset }: ObstacleProps) => {
       }}
     >
       <div 
-        className="w-full h-full text-primary-foreground font-bold overflow-hidden text-center"
-        style={{ fontSize: Math.min(24, height/2) }}
+        className="w-full h-full text-primary-foreground font-bold text-center flex items-center justify-center leading-tight"
+        style={{ fontSize: '14px' }}
         contentEditable={true}
         suppressContentEditableWarning={true}
       >

@@ -91,12 +91,17 @@ export default {
         float: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-5px)' },
+        },
+        'walk-cycle': {
+          'from': { transform: 'rotate(45deg)' },
+          'to': { transform: 'rotate(405deg)' }
         }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'float': 'float 2s ease-in-out infinite',
+        'walk-cycle': 'walk-cycle 0.6s linear infinite',
       },
     },
   },

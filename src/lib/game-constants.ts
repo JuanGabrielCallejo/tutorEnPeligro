@@ -11,8 +11,8 @@ export const CHARACTER_WIDTH = 44;
 export const CHARACTER_HEIGHT = 68;
 export const CHARACTER_CROUCH_HEIGHT = 38;
 
-export const OBSTACLE_WIDTH_MIN = 80;
-export const OBSTACLE_WIDTH_MAX = 150;
+export const OBSTACLE_WIDTH_MIN = 60;
+export const OBSTACLE_WIDTH_MAX = 120;
 export const OBSTACLE_SPAWN_DISTANCE_MIN = 400;
 export const OBSTACLE_SPAWN_DISTANCE_MAX = 700;
 export const OBSTACLE_MIN_HEIGHT = 40;

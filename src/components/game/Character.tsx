@@ -41,7 +41,7 @@ const Character = ({ position, state }: CharacterProps) => {
       {/* Torso */}
       <div className="character-part" style={{
         width: isCrouching ? '30px' : '20px', height: isCrouching ? '18px' : '30px', top: '22px', left: '50%',
-        transform: 'translateX(-50%)', backgroundColor: '#B22222', borderRadius: '2px'
+        transform: 'translateX(-50%)', backgroundColor: '#2E8B57', borderRadius: '2px'
       }}></div>
 
       {/* Limbs */}
@@ -54,14 +54,35 @@ const Character = ({ position, state }: CharacterProps) => {
         backgroundColor: '#f1c27d', zIndex: -1
       }}></div>
       
-      <div className={cn("leg front character-part")} style={{
-        width: '10px', height: isCrouching ? '12px' : '28px', bottom: '0', left: '6px', transformOrigin: 'top center',
-        backgroundColor: '#3b5998', zIndex: -1
-      }}></div>
-      <div className={cn("leg back character-part")} style={{
-        width: '10px', height: isCrouching ? '12px' : '28px', bottom: '0', right: '6px', transformOrigin: 'top center',
-        backgroundColor: '#3b5998', zIndex: -1
-      }}></div>
+      {/* Feet */}
+      <div className="character-part" style={{
+        position: 'absolute',
+        bottom: isCrouching ? '4px' : '10px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        width: isCrouching ? '22px' : '24px',
+        height: '10px',
+        zIndex: -1
+      }}>
+        <div className={cn(state === 'running' && 'animate-walk-cycle')} style={{
+          position: 'absolute',
+          width: '10px',
+          height: '10px',
+          backgroundColor: '#8B4513',
+          borderRadius: '50%',
+          transformOrigin: '5px -20px',
+        }}></div>
+        <div className={cn(state === 'running' && 'animate-walk-cycle')} style={{
+          position: 'absolute',
+          right: 0,
+          width: '10px',
+          height: '10px',
+          backgroundColor: '#8B4513',
+          borderRadius: '50%',
+          transformOrigin: '5px -20px',
+          animationDelay: '-0.3s'
+        }}></div>
+      </div>
     </div>
   );
 };
