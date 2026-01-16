@@ -8,7 +8,7 @@ export default function Home() {
           ¡EL MEJOR TUTOR DEL MUNDO!
         </h1>
         <p className="text-muted-foreground font-semibold">
-          Use [↑ → ↓ ←] arrow keys to jump, move, and crouch. Avoid the text boxes!
+          Usa las flechas [↑ → ↓ ←] para saltar, moverte y agacharte. ¡Evita las cajas de texto!
         </p>
       </div>
       <StickmanGame />

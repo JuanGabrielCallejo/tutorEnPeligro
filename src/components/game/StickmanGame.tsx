@@ -52,6 +52,29 @@ const StickmanGame = () => {
   const gameLoopRef = useRef<number>();
   const lastObstacleX = useRef(0);
 
+  const createObstacle = useCallback((x: number): ObstacleType => {
+    const type = Math.random() > 0.5 ? 'duck' : 'jump';
+    const width = OBSTACLE_WIDTH_MIN + Math.random() * (OBSTACLE_WIDTH_MAX - OBSTACLE_WIDTH_MIN);
+    const height = OBSTACLE_MIN_HEIGHT + Math.random() * (OBSTACLE_MAX_HEIGHT - OBSTACLE_MIN_HEIGHT);
+    const y = type === 'jump'
+      ? GROUND_Y - height
+      : GROUND_Y - CHARACTER_HEIGHT - 30 - height;
+    
+    return { id: Date.now() + Math.random(), x, y, width, height, type, passed: false };
+  }, []);
+
+  const spawnInitialObstacles = useCallback(() => {
+    let currentX = GAME_WIDTH;
+    const newObstacles: ObstacleType[] = [];
+    for (let i = 0; i < 5; i++) {
+        currentX += OBSTACLE_SPAWN_DISTANCE_MIN + Math.random() * (OBSTACLE_SPAWN_DISTANCE_MAX - OBSTACLE_SPAWN_DISTANCE_MIN);
+        const newObstacle = createObstacle(currentX);
+        newObstacles.push(newObstacle);
+        lastObstacleX.current = newObstacle.x;
+    }
+    setObstacles(newObstacles);
+  }, [createObstacle]);
+
   const resetGame = useCallback(() => {
     setScore(0);
     setCharacterPos({ x: 100, y: GROUND_Y - CHARACTER_HEIGHT });
@@ -62,29 +85,24 @@ const StickmanGame = () => {
     setWorldOffset(0);
     lastObstacleX.current = 300;
     spawnInitialObstacles();
-  }, []);
+  }, [spawnInitialObstacles]);
 
-  const spawnInitialObstacles = () => {
-    let currentX = GAME_WIDTH;
-    const newObstacles: ObstacleType[] = [];
-    for (let i = 0; i < 5; i++) {
-        currentX += OBSTACLE_SPAWN_DISTANCE_MIN + Math.random() * (OBSTACLE_SPAWN_DISTANCE_MAX - OBSTACLE_SPAWN_DISTANCE_MIN);
-        const newObstacle = createObstacle(currentX);
-        newObstacles.push(newObstacle);
-        lastObstacleX.current = newObstacle.x;
-    }
-    setObstacles(newObstacles);
-  }
-
-  const startGame = () => {
+  const startGame = useCallback(() => {
     resetGame();
     setGameState('playing');
-  };
+  }, [resetGame]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if ((gameState === 'gameOver' || gameState === 'menu') && e.key === 'Enter') {
+        startGame();
+        return;
+      }
+      
+      if (gameState !== 'playing') return;
+
       keys.current[e.key] = true;
-      if (e.key === 'ArrowUp' && gameState === 'playing' && isOnGround) {
+      if (e.key === 'ArrowUp' && isOnGround) {
         setCharacterVel(v => ({ ...v, y: JUMP_FORCE }));
         setIsOnGround(false);
         setCharacterState('jumping');
@@ -99,18 +117,7 @@ const StickmanGame = () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('keyup', handleKeyUp);
     };
-  }, [gameState, isOnGround]);
-
-  const createObstacle = (x: number): ObstacleType => {
-    const type = Math.random() > 0.5 ? 'duck' : 'jump';
-    const width = OBSTACLE_WIDTH_MIN + Math.random() * (OBSTACLE_WIDTH_MAX - OBSTACLE_WIDTH_MIN);
-    const height = OBSTACLE_MIN_HEIGHT + Math.random() * (OBSTACLE_MAX_HEIGHT - OBSTACLE_MIN_HEIGHT);
-    const y = type === 'jump'
-      ? GROUND_Y - height
-      : GROUND_Y - CHARACTER_HEIGHT - 30 - height;
-    
-    return { id: Date.now() + Math.random(), x, y, width, height, type, passed: false };
-  };
+  }, [gameState, isOnGround, startGame]);
 
   const gameLoop = useCallback(() => {
     if (gameState !== 'playing') return;
@@ -215,7 +222,7 @@ const StickmanGame = () => {
     setObstacles(updatedObstacles);
   
     gameLoopRef.current = requestAnimationFrame(gameLoop);
-  }, [characterPos, characterVel, gameState, isOnGround, worldOffset, obstacles]);
+  }, [characterPos, characterVel, gameState, isOnGround, worldOffset, obstacles, createObstacle]);
   
   useEffect(() => {
     if (gameState === 'playing') {
@@ -235,23 +242,23 @@ const StickmanGame = () => {
     >
       {gameState === 'menu' && (
         <div className="absolute inset-0 bg-black/50 z-10 flex flex-col items-center justify-center">
-          <h2 className="text-4xl font-bold text-white mb-4 animate-float">Press Start</h2>
+          <h2 className="text-4xl font-bold text-white mb-4 animate-float">Pulsa Enter para Empezar</h2>
           <Button onClick={startGame} variant="default" className="pixel-art text-xl px-8 py-4 bg-primary text-primary-foreground">
-            Start Game
+            Empezar Partida
           </Button>
         </div>
       )}
       {gameState === 'gameOver' && (
         <div className="absolute inset-0 bg-black/50 z-10 flex flex-col items-center justify-center">
-          <h2 className="text-5xl font-bold text-white mb-2">Game Over</h2>
-          <p className="text-2xl text-white mb-4">Final Score: <span className="text-primary font-bold">{score}</span></p>
+          <h2 className="text-5xl font-bold text-white mb-2">Partida Terminada</h2>
+          <p className="text-2xl text-white mb-4">Puntuación Final: <span className="text-primary font-bold">{score}</span></p>
           <Button onClick={startGame} variant="default" className="pixel-art text-xl px-8 py-4 bg-primary text-primary-foreground">
-            Play Again
+            Jugar de Nuevo
           </Button>
         </div>
       )}
       <div className="absolute top-4 left-4 z-20 pixel-art bg-background/80 px-4 py-2">
-        <p className="text-2xl font-bold text-primary-foreground">Score: {score}</p>
+        <p className="text-2xl font-bold text-primary-foreground">Puntuación: {score}</p>
       </div>
       
       <Background offset={worldOffset} />
