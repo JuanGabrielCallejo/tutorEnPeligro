@@ -8,24 +8,29 @@ interface BackgroundProps {
   offset: number;
 }
 
-const Locker = React.memo(({ index }: { index: number }) => (
-  <div
-    className="absolute"
-    style={{
-      left: index * 60,
-      bottom: GAME_HEIGHT - GROUND_Y,
-      width: '50px',
-      height: '120px',
-      backgroundColor: '#B22222',
-      border: '2px solid hsl(var(--foreground))',
-    }}
-  >
-    <div className="absolute top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-black/20"></div>
-    <div className="absolute top-8 w-full h-8 border-y-2 border-black/50 p-1">
-      <div className="w-full h-full border-y-2 border-black/20"></div>
-    </div>
-  </div>
-));
+const Locker = React.memo(({ index }: { index: number }) => {
+    const group = Math.floor(index / 10);
+    const gap = group * 120; // Two locker space
+
+    return (
+        <div
+            className="absolute"
+            style={{
+                left: index * 60 + gap,
+                bottom: GAME_HEIGHT - GROUND_Y,
+                width: '50px',
+                height: '120px',
+                backgroundColor: '#808080', // Metallic gray
+                border: '2px solid hsl(var(--foreground))',
+            }}
+        >
+            <div className="absolute top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-black/20"></div>
+            <div className="absolute top-8 w-full h-8 border-y-2 border-black/50 p-1">
+                <div className="w-full h-full border-y-2 border-black/20"></div>
+            </div>
+        </div>
+    );
+});
 
 const javaCodeSnippets = [
     <pre key="code1" className="text-white font-mono text-[10px] p-1 whitespace-pre-wrap leading-tight">
