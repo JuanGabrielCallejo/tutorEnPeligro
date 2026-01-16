@@ -48,12 +48,16 @@ const StickmanGame = () => {
   const [characterState, setCharacterState] = useState<CharacterState>('idle');
   const [isOnGround, setIsOnGround] = useState(true);
 
+  const [direction, setDirection] = useState<'left' | 'right'>('right');
+  const [animationToggle, setAnimationToggle] = useState(false);
+
   const [obstacles, setObstacles] = useState<ObstacleType[]>([]);
   const [worldOffset, setWorldOffset] = useState(0);
 
   const keys = useRef<{ [key: string]: boolean }>({});
   const gameLoopRef = useRef<number>();
   const lastObstacleX = useRef(0);
+  const frameCount = useRef(0);
 
   const createObstacle = useCallback((x: number): ObstacleType => {
     const type = Math.random() > 0.5 ? 'duck' : 'jump';
@@ -136,6 +140,12 @@ const StickmanGame = () => {
   const gameLoop = useCallback(() => {
     if (gameState !== 'playing') return;
   
+    frameCount.current += 1;
+    if (frameCount.current > 30) { // Approx 0.5 seconds at 60fps
+      setAnimationToggle(prev => !prev);
+      frameCount.current = 0;
+    }
+
     // Character logic
     let newVel = { ...characterVel };
     let newPos = { ...characterPos };
@@ -143,8 +153,10 @@ const StickmanGame = () => {
     // Horizontal movement
     if (keys.current['ArrowRight']) {
       newVel.x = PLAYER_SPEED;
+      setDirection('right');
     } else if (keys.current['ArrowLeft']) {
       newVel.x = -PLAYER_SPEED;
+      setDirection('left');
     } else {
       newVel.x = 0;
     }
@@ -297,7 +309,12 @@ const StickmanGame = () => {
       
       <Background offset={worldOffset} />
       
-      <Character position={characterPos} state={characterState} />
+      <Character 
+        position={characterPos} 
+        state={characterState} 
+        direction={direction}
+        animationToggle={animationToggle} 
+      />
 
       {obstacles.map(obs => (
         <Obstacle key={obs.id} obstacle={obs} offset={worldOffset} />
