@@ -26,21 +26,48 @@ const Locker = React.memo(({ index }: { index: number }) => (
   </div>
 ));
 
-const Chalkboard = React.memo(({ index }: { index: number }) => (
-    <div
-      className="absolute"
-      style={{
-        left: index * 200,
-        bottom: GAME_HEIGHT - GROUND_Y + 140,
-        width: '150px',
-        height: '80px',
-        backgroundColor: '#2E4035',
-        border: '6px solid #8B4513',
-      }}
-    >
-      <p className="text-white font-mono text-xs p-1">E=mc²</p>
-    </div>
-));
+const javaCodeSnippets = [
+    <pre key="code1" className="text-white font-mono text-[10px] p-1 whitespace-pre-wrap leading-tight">
+      <span style={{ color: '#cf8e6d' }}>public</span> <span style={{ color: '#6dcfce' }}>class</span> <span style={{ color: '#e6d381' }}>Tutor</span> {'{'}<br />
+      {'  '}<span style={{ color: '#cf8e6d' }}>private</span> <span style={{ color: '#e6d381' }}>String</span> name;<br />
+      {'  '}<span style={{ color: '#cf8e6d' }}>public</span> <span style={{ color: '#e6d381' }}>Tutor</span>() {'{'}<br />
+      {'    '}name = <span style={{ color: '#9ed9a0' }}>"The Best"</span>;<br />
+      {'  '}{'}'}<br />
+      {'}'}
+    </pre>,
+    <pre key="code2" className="text-white font-mono text-[10px] p-1 whitespace-pre-wrap leading-tight">
+      <span style={{ color: '#cf8e6d' }}>for</span> (<span style={{ color: '#6dcfce' }}>int</span> i = <span style={{ color: '#8aadf4' }}>1</span>; i &lt;= <span style={{ color: '#8aadf4' }}>5</span>; i++) {'{'}<br />
+      {'  '}<span style={{ color: '#e6d381' }}>System</span>.out.println(<span style={{ color: '#9ed9a0' }}>"Jump "</span> + i);<br />
+      {'}'}
+    </pre>,
+    <pre key="code3" className="text-white font-mono text-[10px] p-1 whitespace-pre-wrap leading-tight">
+      <span style={{ color: '#d8baff' }}>@Override</span><br/>
+      <span style={{ color: '#cf8e6d' }}>public</span> <span style={{ color: '#e6d381' }}>String</span> toString() {'{'}<br/>
+      {'  '}<span style={{ color: '#cf8e6d' }}>return</span> <span style={{ color: '#9ed9a0' }}>"Game Over"</span>;<br/>
+      {'}'}
+    </pre>,
+];
+
+const Chalkboard = React.memo(({ index }: { index: number }) => {
+    const codeSnippet = javaCodeSnippets[index % javaCodeSnippets.length];
+    return (
+        <div
+        className="absolute"
+        style={{
+            left: index * 400,
+            bottom: GAME_HEIGHT - GROUND_Y + 180,
+            width: '180px',
+            height: '100px',
+            backgroundColor: '#2E4035',
+            border: '6px solid #8B4513',
+            overflow: 'hidden',
+            padding: '4px'
+        }}
+        >
+        {codeSnippet}
+        </div>
+    );
+});
 
 const TrashCan = React.memo(({ index }: { index: number }) => (
     <div
@@ -90,7 +117,7 @@ const Bookshelf = React.memo(({ index }: { index: number }) => (
 const Background = ({ offset }: BackgroundProps) => {
   const bgWidth = GAME_WIDTH * 3;
   const numLockers = 40;
-  const numChalkboards = 15;
+  const numChalkboards = 6;
   const numTrashCans = 10;
   const numBookshelves = 6;
 
