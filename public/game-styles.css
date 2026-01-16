@@ -1,0 +1,42 @@
+.pixel-art {
+  box-shadow: 4px 4px 0px 0px hsl(var(--foreground));
+  border: 2px solid hsl(var(--foreground));
+}
+
+.character-part {
+  position: absolute;
+  background-color: hsl(var(--primary-foreground));
+  border: 1px solid hsl(var(--primary-foreground));
+}
+
+@keyframes run-leg {
+  0%, 100% { transform: rotate(-30deg); }
+  50% { transform: rotate(30deg); }
+}
+
+@keyframes run-arm {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(-20deg); }
+}
+
+.character.running .leg.front {
+  animation: run-leg 0.4s linear infinite;
+}
+.character.running .leg.back {
+  animation: run-leg 0.4s linear infinite reverse;
+}
+
+.character.running .arm.front {
+    animation: run-arm 0.4s linear infinite;
+  }
+  .character.running .arm.back {
+    animation: run-arm 0.4s linear infinite reverse;
+  }
+
+
+.character.jumping .leg {
+    transform: rotate(-15deg);
+}
+.character.jumping .arm {
+    transform: rotate(45deg);
+}

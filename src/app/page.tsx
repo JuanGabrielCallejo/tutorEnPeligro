@@ -1,3 +1,17 @@
+import StickmanGame from '@/components/game/StickmanGame';
+
 export default function Home() {
-  return <></>;
+  return (
+    <main className="flex flex-col items-center justify-center min-h-screen p-4 overflow-hidden">
+      <div className="text-center mb-4">
+        <h1 className="text-5xl font-bold font-headline mb-2 text-primary-foreground" style={{ textShadow: '3px 3px 0px hsl(var(--accent))' }}>
+          Stickman Hurdles
+        </h1>
+        <p className="text-muted-foreground font-semibold">
+          Use [↑ → ↓ ←] arrow keys to jump, move, and crouch. Avoid the text boxes!
+        </p>
+      </div>
+      <StickmanGame />
+    </main>
+  );
 }

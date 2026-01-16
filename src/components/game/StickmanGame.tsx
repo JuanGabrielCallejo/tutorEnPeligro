@@ -1,0 +1,274 @@
+"use client";
+
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import {
+  GAME_WIDTH,
+  GAME_HEIGHT,
+  GROUND_Y,
+  GRAVITY,
+  JUMP_FORCE,
+  PLAYER_SPEED,
+  CHARACTER_WIDTH,
+  CHARACTER_HEIGHT,
+  CHARACTER_CROUCH_HEIGHT,
+  OBSTACLE_SPAWN_DISTANCE_MAX,
+  OBSTACLE_SPAWN_DISTANCE_MIN,
+  OBSTACLE_WIDTH_MIN,
+  OBSTACLE_WIDTH_MAX,
+  OBSTACLE_MIN_HEIGHT,
+  OBSTACLE_MAX_HEIGHT
+} from '@/lib/game-constants';
+import { Button } from '@/components/ui/button';
+import Character from './Character';
+import Obstacle from './Obstacle';
+import Background from './Background';
+
+type GameState = 'menu' | 'playing' | 'gameOver';
+type CharacterState = 'idle' | 'running' | 'jumping' | 'crouching';
+
+interface ObstacleType {
+  id: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  type: 'duck' | 'jump';
+  passed: boolean;
+}
+
+const StickmanGame = () => {
+  const [gameState, setGameState] = useState<GameState>('menu');
+  const [score, setScore] = useState(0);
+
+  const [characterPos, setCharacterPos] = useState({ x: 100, y: GROUND_Y - CHARACTER_HEIGHT });
+  const [characterVel, setCharacterVel] = useState({ x: 0, y: 0 });
+  const [characterState, setCharacterState] = useState<CharacterState>('idle');
+  const [isOnGround, setIsOnGround] = useState(true);
+
+  const [obstacles, setObstacles] = useState<ObstacleType[]>([]);
+  const [worldOffset, setWorldOffset] = useState(0);
+
+  const keys = useRef<{ [key: string]: boolean }>({});
+  const gameLoopRef = useRef<number>();
+  const lastObstacleX = useRef(0);
+
+  const resetGame = useCallback(() => {
+    setScore(0);
+    setCharacterPos({ x: 100, y: GROUND_Y - CHARACTER_HEIGHT });
+    setCharacterVel({ x: 0, y: 0 });
+    setCharacterState('idle');
+    setIsOnGround(true);
+    setObstacles([]);
+    setWorldOffset(0);
+    lastObstacleX.current = 300;
+    spawnInitialObstacles();
+  }, []);
+
+  const spawnInitialObstacles = () => {
+    let currentX = GAME_WIDTH;
+    const newObstacles: ObstacleType[] = [];
+    for (let i = 0; i < 5; i++) {
+        currentX += OBSTACLE_SPAWN_DISTANCE_MIN + Math.random() * (OBSTACLE_SPAWN_DISTANCE_MAX - OBSTACLE_SPAWN_DISTANCE_MIN);
+        const newObstacle = createObstacle(currentX);
+        newObstacles.push(newObstacle);
+        lastObstacleX.current = newObstacle.x;
+    }
+    setObstacles(newObstacles);
+  }
+
+  const startGame = () => {
+    resetGame();
+    setGameState('playing');
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      keys.current[e.key] = true;
+      if (e.key === 'ArrowUp' && gameState === 'playing' && isOnGround) {
+        setCharacterVel(v => ({ ...v, y: JUMP_FORCE }));
+        setIsOnGround(false);
+        setCharacterState('jumping');
+      }
+    };
+    const handleKeyUp = (e: KeyboardEvent) => {
+      keys.current[e.key] = false;
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keyup', handleKeyUp);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keyup', handleKeyUp);
+    };
+  }, [gameState, isOnGround]);
+
+  const createObstacle = (x: number): ObstacleType => {
+    const type = Math.random() > 0.5 ? 'duck' : 'jump';
+    const width = OBSTACLE_WIDTH_MIN + Math.random() * (OBSTACLE_WIDTH_MAX - OBSTACLE_WIDTH_MIN);
+    const height = OBSTACLE_MIN_HEIGHT + Math.random() * (OBSTACLE_MAX_HEIGHT - OBSTACLE_MIN_HEIGHT);
+    const y = type === 'jump'
+      ? GROUND_Y - height
+      : GROUND_Y - CHARACTER_HEIGHT - 30 - height;
+    
+    return { id: Date.now() + Math.random(), x, y, width, height, type, passed: false };
+  };
+
+  const gameLoop = useCallback(() => {
+    if (gameState !== 'playing') return;
+  
+    // Character logic
+    let newVel = { ...characterVel };
+    let newPos = { ...characterPos };
+  
+    // Horizontal movement
+    if (keys.current['ArrowRight']) {
+      newVel.x = PLAYER_SPEED;
+    } else if (keys.current['ArrowLeft']) {
+      newVel.x = -PLAYER_SPEED;
+    } else {
+      newVel.x = 0;
+    }
+  
+    newPos.x += newVel.x;
+    // Clamp character position
+    newPos.x = Math.max(0, Math.min(newPos.x, GAME_WIDTH / 2));
+  
+    // Vertical movement (Gravity)
+    newVel.y += GRAVITY;
+    newPos.y += newVel.y;
+  
+    // Ground collision
+    const currentCharacterHeight = keys.current['ArrowDown'] ? CHARACTER_CROUCH_HEIGHT : CHARACTER_HEIGHT;
+    if (newPos.y >= GROUND_Y - currentCharacterHeight) {
+      newPos.y = GROUND_Y - currentCharacterHeight;
+      newVel.y = 0;
+      if (!isOnGround) setIsOnGround(true);
+    }
+  
+    setCharacterPos(newPos);
+    setCharacterVel(newVel);
+  
+    // Character state
+    if (!isOnGround) {
+      setCharacterState('jumping');
+    } else if (keys.current['ArrowDown']) {
+      setCharacterState('crouching');
+    } else if (keys.current['ArrowRight'] || keys.current['ArrowLeft']) {
+      setCharacterState('running');
+    } else {
+      setCharacterState('idle');
+    }
+  
+    // World scrolling
+    if (keys.current['ArrowRight'] && characterPos.x >= GAME_WIDTH / 2) {
+      setWorldOffset(prev => prev + PLAYER_SPEED);
+    }
+  
+    // Obstacle logic
+    let collisionDetected = false;
+    const charCrouching = characterState === 'crouching';
+    const charHeight = charCrouching ? CHARACTER_CROUCH_HEIGHT : CHARACTER_HEIGHT;
+    const charY = newPos.y;
+  
+    const characterRect = {
+      x: newPos.x,
+      y: charY,
+      width: CHARACTER_WIDTH,
+      height: charHeight
+    };
+  
+    const updatedObstacles = obstacles.map(obs => {
+        const obstacleRect = {
+            x: obs.x - worldOffset,
+            y: obs.y,
+            width: obs.width,
+            height: obs.height
+        };
+
+        if (
+            characterRect.x < obstacleRect.x + obstacleRect.width &&
+            characterRect.x + characterRect.width > obstacleRect.x &&
+            characterRect.y < obstacleRect.y + obstacleRect.height &&
+            characterRect.y + characterRect.height > obstacleRect.y
+        ) {
+            collisionDetected = true;
+        }
+
+        if (!obs.passed && characterRect.x > obstacleRect.x + obstacleRect.width) {
+            setScore(s => s + 1);
+            return { ...obs, passed: true };
+        }
+        return obs;
+    }).filter(obs => obs.x - worldOffset + obs.width > 0);
+  
+    if (collisionDetected) {
+      setGameState('gameOver');
+    }
+    
+    // Spawn new obstacles
+    const lastObs = updatedObstacles[updatedObstacles.length - 1];
+    if (lastObs && lastObs.x - worldOffset < GAME_WIDTH) {
+        const nextX = lastObs.x + OBSTACLE_SPAWN_DISTANCE_MIN + Math.random() * (OBSTACLE_SPAWN_DISTANCE_MAX - OBSTACLE_SPAWN_DISTANCE_MIN);
+        updatedObstacles.push(createObstacle(nextX));
+        lastObstacleX.current = nextX;
+    }
+
+    setObstacles(updatedObstacles);
+  
+    gameLoopRef.current = requestAnimationFrame(gameLoop);
+  }, [characterPos, characterVel, gameState, isOnGround, worldOffset, obstacles]);
+  
+  useEffect(() => {
+    if (gameState === 'playing') {
+      gameLoopRef.current = requestAnimationFrame(gameLoop);
+    }
+    return () => {
+      if (gameLoopRef.current) {
+        cancelAnimationFrame(gameLoopRef.current);
+      }
+    };
+  }, [gameState, gameLoop]);
+
+  return (
+    <div
+      className="pixel-art bg-background relative overflow-hidden"
+      style={{ width: GAME_WIDTH, height: GAME_HEIGHT }}
+    >
+      {gameState === 'menu' && (
+        <div className="absolute inset-0 bg-black/50 z-10 flex flex-col items-center justify-center">
+          <h2 className="text-4xl font-bold text-white mb-4 animate-float">Press Start</h2>
+          <Button onClick={startGame} variant="default" className="pixel-art text-xl px-8 py-4 bg-primary text-primary-foreground">
+            Start Game
+          </Button>
+        </div>
+      )}
+      {gameState === 'gameOver' && (
+        <div className="absolute inset-0 bg-black/50 z-10 flex flex-col items-center justify-center">
+          <h2 className="text-5xl font-bold text-white mb-2">Game Over</h2>
+          <p className="text-2xl text-white mb-4">Final Score: <span className="text-primary font-bold">{score}</span></p>
+          <Button onClick={startGame} variant="default" className="pixel-art text-xl px-8 py-4 bg-primary text-primary-foreground">
+            Play Again
+          </Button>
+        </div>
+      )}
+      <div className="absolute top-4 left-4 z-20 pixel-art bg-background/80 px-4 py-2">
+        <p className="text-2xl font-bold text-primary-foreground">Score: {score}</p>
+      </div>
+      
+      <Background offset={worldOffset} />
+      
+      <Character position={characterPos} state={characterState} />
+
+      {obstacles.map(obs => (
+        <Obstacle key={obs.id} obstacle={obs} offset={worldOffset} />
+      ))}
+
+      {/* Ground */}
+      <div
+        className="absolute bottom-0 left-0 w-full bg-accent"
+        style={{ height: GAME_HEIGHT - GROUND_Y, borderTop: '4px solid hsl(var(--foreground))' }}
+      ></div>
+    </div>
+  );
+};
+
+export default StickmanGame;

@@ -1,0 +1,56 @@
+"use client";
+
+import React from 'react';
+
+interface ObstacleType {
+  id: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  type: 'duck' | 'jump';
+}
+
+interface ObstacleProps {
+  obstacle: ObstacleType;
+  offset: number;
+}
+
+const obstacleText = [
+    "Detention!",
+    "Pop Quiz!",
+    "Final Exams",
+    "Homework due",
+    "History Lesson",
+    "Extra Credit?",
+    "Science Fair",
+    "Book Report"
+];
+
+const Obstacle = ({ obstacle, offset }: ObstacleProps) => {
+  const { x, y, width, height } = obstacle;
+  const text = React.useMemo(() => obstacleText[Math.floor(Math.random() * obstacleText.length)], []);
+
+  return (
+    <div
+      className="pixel-art absolute bg-primary flex items-center justify-center p-2"
+      style={{
+        left: x - offset,
+        top: y,
+        width: width,
+        height: height,
+      }}
+    >
+      <div 
+        className="w-full h-full text-primary-foreground font-bold overflow-hidden text-center"
+        style={{ fontSize: Math.min(24, height/2) }}
+        contentEditable={true}
+        suppressContentEditableWarning={true}
+      >
+        {text}
+      </div>
+    </div>
+  );
+};
+
+export default React.memo(Obstacle);
