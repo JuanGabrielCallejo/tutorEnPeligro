@@ -10,7 +10,7 @@ export default function Home() {
             </h1>
         </div>
         <p className="text-muted-foreground font-semibold">
-          Usa las flechas [↑ → ↓ ←] para saltar, moverte y agacharte. ¡Evita las cajas de texto!
+          Usa las flechas [↑ → ↓ ←] para saltar, moverte y agacharte. ¡EVITA TUS RESPONSABILIDADES!
         </p>
       </div>
       <StickmanGame />
