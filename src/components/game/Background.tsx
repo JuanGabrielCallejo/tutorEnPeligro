@@ -83,7 +83,7 @@ const TrashCan = React.memo(({ index }: { index: number }) => (
         bottom: GAME_HEIGHT - GROUND_Y,
         width: '40px',
         height: '60px',
-        backgroundColor: '#808080',
+        backgroundColor: '#2E8B57',
         border: '2px solid hsl(var(--foreground))',
         }}
     >
