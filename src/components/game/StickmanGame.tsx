@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import Image from 'next/image';
 import {
   GAME_WIDTH,
   GAME_HEIGHT,
@@ -296,9 +297,16 @@ const StickmanGame = () => {
 
   return (
     <div
-      className="pixel-art bg-background relative overflow-hidden"
+      className="pixel-art relative overflow-hidden"
       style={{ width: GAME_WIDTH, height: GAME_HEIGHT }}
     >
+      <Image
+        src="/fondo.png"
+        alt="Game background"
+        fill
+        style={{ objectFit: 'cover' }}
+        unoptimized
+      />
       {gameState === 'menu' && (
         <div className="absolute inset-0 bg-black/50 z-10 flex flex-col items-center justify-center">
           <h2 className="text-4xl font-bold text-white mb-4 animate-float">Pulsa Enter para Empezar</h2>
