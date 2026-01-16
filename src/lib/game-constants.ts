@@ -7,9 +7,9 @@ export const JUMP_FORCE = -16;
 export const PLAYER_SPEED = 5;
 export const PLAYER_MAX_SPEED = 7;
 
-export const CHARACTER_WIDTH = 44;
-export const CHARACTER_HEIGHT = 68;
-export const CHARACTER_CROUCH_HEIGHT = 38;
+export const CHARACTER_WIDTH = 176;
+export const CHARACTER_HEIGHT = 272;
+export const CHARACTER_CROUCH_HEIGHT = 152;
 
 export const OBSTACLE_WIDTH_MIN = 60;
 export const OBSTACLE_WIDTH_MAX = 120;
