@@ -28,7 +28,8 @@ const Obstacle = ({ obstacle, offset }: ObstacleProps) => {
         top: y,
         width: width,
         height: height,
-        border: '2px solid hsl(var(--foreground))',
+        border: '2px solid hsl(var(--destructive))',
+        boxShadow: '0 0 8px hsl(var(--destructive))',
         whiteSpace: 'pre-wrap',
         lineHeight: '1.2',
         fontSize: '14px'
