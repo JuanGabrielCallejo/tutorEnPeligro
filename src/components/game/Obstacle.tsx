@@ -17,14 +17,17 @@ interface ObstacleProps {
 }
 
 const obstacleText = [
-    "Detention!",
-    "Pop Quiz!",
-    "Final Exams",
-    "Homework due",
-    "History Lesson",
-    "Extra Credit?",
-    "Science Fair",
-    "Book Report"
+    "EXCURSION",
+    "CORREOS DEL CENTRO",
+    "NIÑAS PARQUE",
+    "TUTORÍA",
+    "SILLAS NUEVAS",
+    "FRUSTRACIÓN",
+    "VOTAR EN CLASE",
+    "VERÓNICA",
+    "HABLAR DE SANCHO",
+    "GARTIC PHONE",
+    "SALTAR VALLA"
 ];
 
 const Obstacle = ({ obstacle, offset }: ObstacleProps) => {
