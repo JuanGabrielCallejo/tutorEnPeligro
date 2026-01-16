@@ -33,7 +33,22 @@ interface ObstacleType {
   height: number;
   type: 'duck' | 'jump';
   passed: boolean;
+  text: string;
 }
+
+const obstacleTexts = [
+    'EXCURSION',
+    'CORREOS DEL CENTRO',
+    'NIÑAS PARQUE',
+    'TUTORÍA',
+    'SILLAS NUEVAS',
+    'FRUSTRACIÓN',
+    'VOTAR EN CLASE',
+    'VERÓNICA',
+    'HABLAR DE SANCHO',
+    'GARTIC PHONE',
+    'SALTAR VALLA'
+];
 
 const StickmanGame = () => {
   const [gameState, setGameState] = useState<GameState>('menu');
@@ -57,6 +72,7 @@ const StickmanGame = () => {
 
   const createObstacle = useCallback((x: number): ObstacleType => {
     const type = Math.random() > 0.5 ? 'jump' : 'duck';
+    const text = obstacleTexts[Math.floor(Math.random() * obstacleTexts.length)];
     const width = 120;
     let height: number;
     let y: number;
@@ -69,7 +85,7 @@ const StickmanGame = () => {
       y = GROUND_Y - CHARACTER_HEIGHT - 20; // Positioned for crouching
     }
     
-    return { id: Date.now() + Math.random(), x, y, width, height, type, passed: false };
+    return { id: Date.now() + Math.random(), x, y, width, height, type, passed: false, text };
   }, []);
 
   const spawnInitialObstacles = useCallback(() => {

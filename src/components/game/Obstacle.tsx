@@ -9,6 +9,7 @@ interface ObstacleType {
   width: number;
   height: number;
   type: 'duck' | 'jump';
+  text: string;
 }
 
 interface ObstacleProps {
@@ -17,11 +18,7 @@ interface ObstacleProps {
 }
 
 const Obstacle = ({ obstacle, offset }: ObstacleProps) => {
-  const { x, y, width, height, type } = obstacle;
-
-  const text = type === 'jump'
-    ? 'while(alive) {\n  jump();\n}'
-    : 'if(tooHigh) {\n  duck();\n}';
+  const { x, y, width, height, text } = obstacle;
 
   return (
     <div
@@ -34,7 +31,7 @@ const Obstacle = ({ obstacle, offset }: ObstacleProps) => {
         border: '2px solid hsl(var(--foreground))',
         whiteSpace: 'pre-wrap',
         lineHeight: '1.2',
-        fontSize: '12px'
+        fontSize: '14px'
       }}
     >
         {text}
