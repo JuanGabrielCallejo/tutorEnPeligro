@@ -92,15 +92,15 @@ const Bookshelf = React.memo(({ index }: { index: number }) => (
         style={{
             left: index * 450,
             bottom: GAME_HEIGHT - GROUND_Y,
-            width: '240px',
-            height: '450px',
+            width: '120px',
+            height: '225px',
         }}
     >
         <Image 
             src="/estanteria.png" 
             alt="Estantería" 
-            width={240} 
-            height={450} 
+            width={120} 
+            height={225} 
             unoptimized
             style={{ imageRendering: 'pixelated', objectFit: 'contain' }}
         />
