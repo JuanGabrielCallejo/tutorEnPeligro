@@ -16,7 +16,7 @@ const Character = ({ position, state }: CharacterProps) => {
   const width = CHARACTER_WIDTH;
 
   const idleImage = '/character.png';
-  const actionImage = '/character.png'; 
+  const actionImage = '/character_action.png'; 
 
   let characterImageSrc = idleImage;
   if (state === 'running' || state === 'jumping') {
@@ -47,6 +47,18 @@ const Character = ({ position, state }: CharacterProps) => {
           imageRendering: 'pixelated'
         }}
         unoptimized
+        onError={(e) => {
+          const target = e.target as HTMLImageElement;
+          const isAction = state === 'running' || state === 'jumping';
+          const placeholder = isAction
+            ? `https://placehold.co/${width}x${CHARACTER_HEIGHT}/facc15/FFFFFF?text=A`
+            : `https://placehold.co/${width}x${CHARACTER_HEIGHT}/34d399/FFFFFF?text=P`;
+          
+          if (target.src !== placeholder) {
+            target.srcset = placeholder;
+            target.src = placeholder;
+          }
+        }}
       />
     </div>
   );
