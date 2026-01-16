@@ -7,14 +7,14 @@ export const JUMP_FORCE = -16;
 export const PLAYER_SPEED = 5;
 export const PLAYER_MAX_SPEED = 7;
 
-export const CHARACTER_WIDTH = 176;
-export const CHARACTER_HEIGHT = 272;
-export const CHARACTER_CROUCH_HEIGHT = 152;
+export const CHARACTER_WIDTH = 88;
+export const CHARACTER_HEIGHT = 136;
+export const CHARACTER_CROUCH_HEIGHT = 76;
 
 // Hitbox adjustments
-export const HITBOX_X_INSET = 48; // reduces width from each side
-export const HITBOX_Y_INSET_TOP = 52; // reduces height from the top
-export const HITBOX_Y_INSET_CROUCH_TOP = 32; // reduces height from top when crouching
+export const HITBOX_X_INSET = 24; // reduces width from each side
+export const HITBOX_Y_INSET_TOP = 26; // reduces height from the top
+export const HITBOX_Y_INSET_CROUCH_TOP = 16; // reduces height from top when crouching
 
 export const OBSTACLE_WIDTH_MIN = 60;
 export const OBSTACLE_WIDTH_MAX = 120;
