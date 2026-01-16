@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import Image from 'next/image';
 import { GAME_WIDTH, GROUND_Y, GAME_HEIGHT } from '@/lib/game-constants';
 
 interface BackgroundProps {
@@ -93,23 +94,16 @@ const Bookshelf = React.memo(({ index }: { index: number }) => (
             bottom: GAME_HEIGHT - GROUND_Y,
             width: '80px',
             height: '150px',
-            backgroundColor: '#A0522D',
-            border: '2px solid hsl(var(--foreground))',
         }}
     >
-        <div className="w-full h-1 bg-black/40 absolute top-[30px]"></div>
-        <div className="w-full h-1 bg-black/40 absolute top-[60px]"></div>
-        <div className="w-full h-1 bg-black/40 absolute top-[90px]"></div>
-        <div className="w-full h-1 bg-black/40 absolute top-[120px]"></div>
-        {/* Books */}
-        <div style={{position: 'absolute', left: 10, bottom: 93, width: 10, height: 25, backgroundColor: 'red' }}></div>
-        <div style={{position: 'absolute', left: 22, bottom: 93, width: 10, height: 25, backgroundColor: 'blue' }}></div>
-        <div style={{position: 'absolute', left: 34, bottom: 93, width: 10, height: 25, backgroundColor: 'green' }}></div>
-
-        <div style={{position: 'absolute', left: 10, bottom: 63, width: 10, height: 25, backgroundColor: 'yellow' }}></div>
-        <div style={{position: 'absolute', left: 22, bottom: 63, width: 10, height: 25, backgroundColor: 'purple' }}></div>
-
-        <div style={{position: 'absolute', left: 10, bottom: 33, width: 10, height: 25, backgroundColor: 'orange' }}></div>
+        <Image 
+            src="/estanteria.png" 
+            alt="Estantería" 
+            width={80} 
+            height={150} 
+            unoptimized
+            style={{ imageRendering: 'pixelated', objectFit: 'contain' }}
+        />
     </div>
 ));
 
