@@ -22,9 +22,12 @@ const Character = ({ position, state, direction, animationToggle }: CharacterPro
   const crouchImage = '/character_crouch.png';
 
   let characterImageSrc = idleImage;
+  
   if (isCrouching) {
     characterImageSrc = crouchImage;
-  } else if (state === 'running' || state === 'jumping') {
+  } else if (state === 'jumping') {
+    characterImageSrc = actionImage;
+  } else if (state === 'running') {
     characterImageSrc = animationToggle ? actionImage : idleImage;
   }
 
