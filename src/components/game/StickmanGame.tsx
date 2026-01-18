@@ -69,6 +69,8 @@ const StickmanGame = () => {
   const gameLoopRef = useRef<number>();
   const lastObstacleX = useRef(0);
   const animationIntervalRef = useRef<NodeJS.Timeout>();
+  const jumpSoundRef = useRef<HTMLAudioElement | null>(null);
+  const crouchSoundRef = useRef<HTMLAudioElement | null>(null);
 
   const createObstacle = useCallback((x: number): ObstacleType => {
     const type = Math.random() > 0.5 ? 'jump' : 'duck';
@@ -82,7 +84,7 @@ const StickmanGame = () => {
       y = GROUND_Y - height;
     } else { // duck
       height = 60;
-      y = GROUND_Y - CHARACTER_HEIGHT - 10; // Positioned for crouching
+      y = GROUND_Y - CHARACTER_HEIGHT - 20; // Positioned for crouching
     }
     
     return { id: Date.now() + Math.random(), x, y, width, height, type, passed: false, text };
@@ -118,6 +120,13 @@ const StickmanGame = () => {
   }, [resetGame]);
 
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      jumpSoundRef.current = new Audio('/jump.mp3');
+      crouchSoundRef.current = new Audio('/crouch.mp3');
+    }
+  }, []);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((gameState === 'gameOver' || gameState === 'menu') && e.key === 'Enter') {
         startGame();
@@ -139,6 +148,7 @@ const StickmanGame = () => {
 
       keys.current[e.key] = true;
       if (e.key === 'ArrowUp' && isOnGround) {
+        jumpSoundRef.current?.play().catch(err => console.error("Failed to play jump sound:", err));
         setCharacterVel(v => ({ ...v, y: JUMP_FORCE }));
         setIsOnGround(false);
         setCharacterState('jumping');
@@ -199,6 +209,9 @@ const StickmanGame = () => {
     if (!isOnGround) {
       setCharacterState('jumping');
     } else if (keys.current['ArrowDown']) {
+      if (characterState !== 'crouching') {
+        crouchSoundRef.current?.play().catch(err => console.error("Failed to play crouch sound:", err));
+      }
       setCharacterState('crouching');
     } else if (moving) {
       setCharacterState('running');
