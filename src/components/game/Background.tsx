@@ -19,7 +19,7 @@ const Locker = React.memo(({ index }: { index: number }) => {
                 left: index * 60 + gap,
                 bottom: GAME_HEIGHT - GROUND_Y,
                 width: '50px',
-                height: '120px',
+                height: '140px',
                 backgroundColor: '#808080', // Metallic gray
                 border: '2px solid hsl(var(--foreground))',
             }}
@@ -61,7 +61,7 @@ const Chalkboard = React.memo(({ index }: { index: number }) => {
         className="absolute"
         style={{
             left: index * 400,
-            bottom: GAME_HEIGHT - GROUND_Y + 180,
+            bottom: GAME_HEIGHT - GROUND_Y + 200,
             width: '180px',
             height: '100px',
             backgroundColor: '#2E4035',
