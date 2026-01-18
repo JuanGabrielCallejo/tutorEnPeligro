@@ -71,6 +71,7 @@ const StickmanGame = () => {
   const animationIntervalRef = useRef<NodeJS.Timeout>();
   const jumpSoundRef = useRef<HTMLAudioElement | null>(null);
   const crouchSoundRef = useRef<HTMLAudioElement | null>(null);
+  const musicSoundRef = useRef<HTMLAudioElement | null>(null);
 
   const createObstacle = useCallback((x: number): ObstacleType => {
     const type = Math.random() > 0.5 ? 'jump' : 'duck';
@@ -123,8 +124,27 @@ const StickmanGame = () => {
     if (typeof window !== 'undefined') {
       jumpSoundRef.current = new Audio('/jump.mp3');
       crouchSoundRef.current = new Audio('/crouch.mp3');
+      musicSoundRef.current = new Audio('/music.mp3');
+      if (musicSoundRef.current) {
+        musicSoundRef.current.loop = true;
+      }
     }
   }, []);
+
+  useEffect(() => {
+    const music = musicSoundRef.current;
+    if (!music) return;
+
+    if (gameState === 'playing') {
+      music.play().catch(err => console.error("Failed to play music:", err));
+    } else {
+      music.pause();
+    }
+    
+    if (gameState === 'menu' || gameState === 'gameOver') {
+        music.currentTime = 0;
+    }
+  }, [gameState]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -375,3 +395,5 @@ const StickmanGame = () => {
 };
 
 export default StickmanGame;
+
+    
