@@ -201,7 +201,7 @@ const StickmanGame = () => {
   const gameLoop = useCallback(() => {
     if (gameState !== 'playing') return;
 
-    if (score >= 25 && !isFinalStage) {
+    if (score >= 10 && !isFinalStage) {
         setIsFinalStage(true);
         setObstacles([]);
         const doorWidth = 80;
