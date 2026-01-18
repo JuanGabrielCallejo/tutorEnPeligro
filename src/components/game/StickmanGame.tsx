@@ -148,7 +148,10 @@ const StickmanGame = () => {
 
       keys.current[e.key] = true;
       if (e.key === 'ArrowUp' && isOnGround) {
-        jumpSoundRef.current?.play().catch(err => console.error("Failed to play jump sound:", err));
+        if (jumpSoundRef.current) {
+          jumpSoundRef.current.currentTime = 0;
+          jumpSoundRef.current.play().catch(err => console.error("Failed to play jump sound:", err));
+        }
         setCharacterVel(v => ({ ...v, y: JUMP_FORCE }));
         setIsOnGround(false);
         setCharacterState('jumping');
@@ -210,7 +213,10 @@ const StickmanGame = () => {
       setCharacterState('jumping');
     } else if (keys.current['ArrowDown']) {
       if (characterState !== 'crouching') {
-        crouchSoundRef.current?.play().catch(err => console.error("Failed to play crouch sound:", err));
+        if (crouchSoundRef.current) {
+          crouchSoundRef.current.currentTime = 0;
+          crouchSoundRef.current.play().catch(err => console.error("Failed to play crouch sound:", err));
+        }
       }
       setCharacterState('crouching');
     } else if (moving) {
