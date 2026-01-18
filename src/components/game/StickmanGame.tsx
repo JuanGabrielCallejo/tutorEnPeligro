@@ -178,14 +178,6 @@ const StickmanGame = () => {
       if (gameState !== 'playing') return;
 
       keys.current[e.key] = true;
-      if (e.key === 'ArrowUp' && isOnGround) {
-        // The actual jump logic is now in the game loop to handle the door interaction correctly.
-        // But we still play the sound here to make it responsive to the key press.
-        if (jumpSoundRef.current) {
-          jumpSoundRef.current.currentTime = 0;
-          jumpSoundRef.current.play().catch(err => console.error("Failed to play jump sound:", err));
-        }
-      }
     };
     const handleKeyUp = (e: KeyboardEvent) => {
       keys.current[e.key] = false;
@@ -237,6 +229,10 @@ const StickmanGame = () => {
           newVel.y = JUMP_FORCE;
           setIsOnGround(false);
           setCharacterState('jumping');
+           if (jumpSoundRef.current) {
+            jumpSoundRef.current.currentTime = 0;
+            jumpSoundRef.current.play().catch(err => console.error("Failed to play jump sound:", err));
+          }
       }
     }
 
@@ -450,13 +446,6 @@ const StickmanGame = () => {
       
       <Background offset={worldOffset} />
       
-      <Character 
-        position={characterPos} 
-        state={characterState} 
-        direction={direction}
-        animationToggle={animationToggle} 
-      />
-
       {!isFinalStage && obstacles.map(obs => (
         <Obstacle key={obs.id} obstacle={obs} offset={worldOffset} />
       ))}
@@ -488,6 +477,13 @@ const StickmanGame = () => {
             </div>
         </>
       )}
+
+      <Character 
+        position={characterPos} 
+        state={characterState} 
+        direction={direction}
+        animationToggle={animationToggle} 
+      />
 
       {/* Ground */}
       <div
