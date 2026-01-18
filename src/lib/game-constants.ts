@@ -2,7 +2,7 @@ export const GAME_WIDTH = 800;
 export const GAME_HEIGHT = 500;
 export const GROUND_Y = GAME_HEIGHT - 50;
 
-export const GRAVITY = 0.7;
+export const GRAVITY = 0.5;
 export const JUMP_FORCE = -18;
 export const PLAYER_SPEED = 3;
 export const PLAYER_MAX_SPEED = 5;
